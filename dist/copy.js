@@ -1153,14 +1153,14 @@ var _Lexer = class __Lexer {
 			}
 			let cutSrc = src;
 			if (this.options.extensions?.startBlock) {
-				let startIndex = Infinity;
+				let startIndex = 1e400;
 				const tempSrc = src.slice(1);
 				let tempStart;
 				this.options.extensions.startBlock.forEach((getStartIndex) => {
 					tempStart = getStartIndex.call({ lexer: this }, tempSrc);
 					if (typeof tempStart === "number" && tempStart >= 0) startIndex = Math.min(startIndex, tempStart);
 				});
-				if (startIndex < Infinity && startIndex >= 0) cutSrc = src.substring(0, startIndex + 1);
+				if (startIndex < 1e400 && startIndex >= 0) cutSrc = src.substring(0, startIndex + 1);
 			}
 			if (this.state.top && (token = this.tokenizer.paragraph(cutSrc))) {
 				const lastToken = tokens.at(-1);
@@ -1287,14 +1287,14 @@ var _Lexer = class __Lexer {
 			}
 			let cutSrc = src;
 			if (this.options.extensions?.startInline) {
-				let startIndex = Infinity;
+				let startIndex = 1e400;
 				const tempSrc = src.slice(1);
 				let tempStart;
 				this.options.extensions.startInline.forEach((getStartIndex) => {
 					tempStart = getStartIndex.call({ lexer: this }, tempSrc);
 					if (typeof tempStart === "number" && tempStart >= 0) startIndex = Math.min(startIndex, tempStart);
 				});
-				if (startIndex < Infinity && startIndex >= 0) cutSrc = src.substring(0, startIndex + 1);
+				if (startIndex < 1e400 && startIndex >= 0) cutSrc = src.substring(0, startIndex + 1);
 			}
 			if (token = this.tokenizer.inlineText(cutSrc)) {
 				src = src.substring(token.raw.length);
@@ -1745,7 +1745,7 @@ var Marked = class {
 				default: {
 					const genericToken = token;
 					if (this.defaults.extensions?.childTokens?.[genericToken.type]) this.defaults.extensions.childTokens[genericToken.type].forEach((childTokens) => {
-						const tokens2 = genericToken[childTokens].flat(Infinity);
+						const tokens2 = genericToken[childTokens].flat(1e400);
 						values = values.concat(this.walkTokens(tokens2, callback));
 					});
 					else if (genericToken.tokens) values = values.concat(this.walkTokens(genericToken.tokens, callback));
@@ -2229,7 +2229,7 @@ async function readSessionId(filePath) {
 	const input = createReadStream(filePath, { encoding: "utf8" });
 	const lines = createInterface({
 		input,
-		crlfDelay: Infinity
+		crlfDelay: 1e400
 	});
 	try {
 		for await (const line of lines) {
@@ -2286,7 +2286,7 @@ async function transcriptLastText(filePath) {
 	const input = createReadStream(filePath, { encoding: "utf8" });
 	const lines = createInterface({
 		input,
-		crlfDelay: Infinity
+		crlfDelay: 1e400
 	});
 	try {
 		for await (const raw of lines) {
@@ -2495,7 +2495,7 @@ async function serve() {
 	});
 	const lines = createInterface({
 		input: process.stdin,
-		crlfDelay: Infinity
+		crlfDelay: 1e400
 	});
 	for await (const raw of lines) {
 		const line = raw.trim();
